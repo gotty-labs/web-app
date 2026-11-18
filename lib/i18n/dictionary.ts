@@ -77,7 +77,66 @@ const legalDocumentSchema = z.object({
   sections: z.array(legalSectionSchema).min(1),
 })
 
+/**
+ * «Gotty Plus» copy, keyed by the EXACT shared key names of the iOS / Android apps
+ * (`plus.paywall.title`…) so the three clients stay in parity; read as
+ * `dict.plus['plus.paywall.title']`. A flat map because some shared keys are both a
+ * string and the prefix of another (`plus.paywall.purchase` / `….per-month`).
+ */
+const plusCopySchema = z.object({
+  'plus.name': z.string(),
+  'plus.entry.subtitle.free': z.string(),
+  'plus.entry.subtitle.active': z.string(),
+  'plus.paywall.title': z.string(),
+  'plus.paywall.benefits.title': z.string(),
+  'plus.benefit.no-ads.title': z.string(),
+  'plus.benefit.no-ads.description': z.string(),
+  'plus.paywall.plan.monthly': z.string(),
+  'plus.paywall.plan.annual': z.string(),
+  'plus.paywall.price.per-month': z.string().includes('{price}'),
+  'plus.paywall.price.per-year': z.string().includes('{price}'),
+  'plus.paywall.plan.renews-monthly': z.string(),
+  'plus.paywall.plan.renews-annually': z.string(),
+  'plus.paywall.savings.one': z.string(),
+  'plus.paywall.savings.other': z.string().includes('{count}'),
+  'plus.paywall.purchase': z.string(),
+  'plus.paywall.purchase.per-month': z.string().includes('{price}'),
+  'plus.paywall.purchase.per-year': z.string().includes('{price}'),
+  'plus.paywall.renewal.web': z.string(),
+  'plus.paywall.terms': z.string(),
+  'plus.paywall.privacy': z.string(),
+  'plus.paywall.error.title': z.string(),
+  'plus.paywall.error.message': z.string(),
+  'plus.paywall.error.retry': z.string(),
+  'plus.purchase.error': z.string(),
+  'plus.success.title': z.string(),
+  'plus.success.message': z.string(),
+  'plus.success.continue': z.string(),
+  'plus.status.plan.monthly': z.string(),
+  'plus.status.plan.annual': z.string(),
+  'plus.status.renews': z.string().includes('{date}'),
+  'plus.status.ends': z.string().includes('{date}'),
+  'plus.status.promotional': z.string().includes('{date}'),
+  'plus.status.billing-issue': z.string(),
+  'plus.status.manage': z.string(),
+  'plus.status.manage-hint.ios': z.string(),
+  'plus.status.manage-hint.android': z.string(),
+  'plus.status.manage-hint.web': z.string(),
+  'plus.status.manage.error': z.string(),
+  'plus.activating.title': z.string(),
+  'plus.activating.message': z.string(),
+  'plus.activating.timeout': z.string(),
+  'plus.activating.retry': z.string(),
+  'plus.guest.title': z.string(),
+  'plus.guest.message': z.string(),
+  'plus.settings.cta.free': z.string(),
+  'plus.settings.cta.active': z.string(),
+  'ads.remove-ads': z.string(),
+  'adblock.go-plus': z.string(),
+})
+
 export const dictionarySchema = z.object({
+  plus: plusCopySchema,
   errors: z.object({
     byCode: errorByCodeSchema,
     generic: z.object({

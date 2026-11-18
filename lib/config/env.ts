@@ -64,7 +64,17 @@ const clientEnvSchema = z.object({
     (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
     z.string().regex(/^\d+$/).optional(),
   ),
+  // RevenueCat web SDK public key (Stripe web configuration, or the Test Store key in
+  // development). Public by design. Optional: without it the paywall shows its error
+  // state and the rest of the web keeps working.
+  NEXT_PUBLIC_REVENUECAT_PUBLIC_API_KEY: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    z.string().trim().min(1).optional(),
+  ),
 })
+
+/** RevenueCat prefixes Test Store public keys with `test_`. */
+const REVENUECAT_TEST_STORE_KEY_PREFIX = 'test_'
 
 const validatedClientEnvSchema = clientEnvSchema.superRefine((value, context) => {
   if (value.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true' && !value.NEXT_PUBLIC_AMPLITUDE_API_KEY) {
@@ -72,6 +82,18 @@ const validatedClientEnvSchema = clientEnvSchema.superRefine((value, context) =>
       code: 'custom',
       path: ['NEXT_PUBLIC_AMPLITUDE_API_KEY'],
       message: 'NEXT_PUBLIC_AMPLITUDE_API_KEY is required when NEXT_PUBLIC_ANALYTICS_ENABLED=true',
+    })
+  }
+
+  // RevenueCat closes apps published with a Test Store key: never ship one to production.
+  if (
+    value.NEXT_PUBLIC_NODE_ENV === 'production' &&
+    value.NEXT_PUBLIC_REVENUECAT_PUBLIC_API_KEY?.startsWith(REVENUECAT_TEST_STORE_KEY_PREFIX)
+  ) {
+    context.addIssue({
+      code: 'custom',
+      path: ['NEXT_PUBLIC_REVENUECAT_PUBLIC_API_KEY'],
+      message: 'The RevenueCat Test Store key must never be used in production',
     })
   }
 
@@ -113,6 +135,7 @@ const parsed = validatedClientEnvSchema.parse({
     process.env.NEXT_PUBLIC_ADSENSE_SECTION_DETAIL_CARD_SLOT_ID,
   NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID: process.env.NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID,
   NEXT_PUBLIC_ADSENSE_GAME_DETAIL_SLOT_ID: process.env.NEXT_PUBLIC_ADSENSE_GAME_DETAIL_SLOT_ID,
+  NEXT_PUBLIC_REVENUECAT_PUBLIC_API_KEY: process.env.NEXT_PUBLIC_REVENUECAT_PUBLIC_API_KEY,
 })
 
 export const env = {
@@ -138,5 +161,8 @@ export const env = {
       sidebarSlotId: parsed.NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID,
       gameDetailSlotId: parsed.NEXT_PUBLIC_ADSENSE_GAME_DETAIL_SLOT_ID,
     },
+  },
+  subscription: {
+    revenueCatPublicApiKey: parsed.NEXT_PUBLIC_REVENUECAT_PUBLIC_API_KEY,
   },
 } as const

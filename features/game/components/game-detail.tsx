@@ -14,7 +14,6 @@
  */
 import { notFound } from 'next/navigation'
 
-import { AdvertisingProvider } from '@/features/advertising'
 import { getDictionary, type Locale } from '@/lib/i18n'
 
 import type { GameReleaseDate } from '@/lib/domain/models'
@@ -38,6 +37,7 @@ import { ExpandableText } from './expandable-text'
 import { GameAchievements } from './game-achievements'
 import { GameAdditionalContent, type DlcItem } from './game-additional-content'
 import { GameDetailAdLayout } from './game-detail-ad-layout'
+import { GameDetailAdvertising } from './game-detail-advertising'
 import { GameDetailProviders } from './game-detail-providers'
 import { GameEngines } from './game-engines'
 import { GameHero } from './game-hero'
@@ -148,7 +148,7 @@ export async function GameDetail({ slug, locale }: { slug: string; locale: Local
   ].filter((fact): fact is { label: string; value: string } => fact !== null)
 
   return (
-    <AdvertisingProvider>
+    <GameDetailAdvertising>
       <GameDetailProviders slug={slug} locale={locale} dictionary={dict}>
         <main>
           <GameHero
@@ -316,6 +316,6 @@ export async function GameDetail({ slug, locale }: { slug: string; locale: Local
           </GameDetailAdLayout>
         </main>
       </GameDetailProviders>
-    </AdvertisingProvider>
+    </GameDetailAdvertising>
   )
 }

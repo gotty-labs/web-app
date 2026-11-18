@@ -320,7 +320,7 @@
         "label": "Legal",
         "title": "Privacy policy",
         "description": "How Gotty collects, uses, shares, and protects information when you use our website and apps.",
-        "lastUpdated": "Last updated: November 7, 2026",
+        "lastUpdated": "Last updated: November 15, 2026",
         "sections": [
           {
             "heading": "Who we are",
@@ -377,6 +377,19 @@
             ]
           },
           {
+            "heading": "Gotty Plus",
+            "paragraphs": [
+              "If you subscribe to Gotty Plus, we process the subscription data needed to give you access on all your devices. We don't process or store payment data: the seller of each purchase handles it."
+            ],
+            "bullets": [
+              "Data we process: whether the subscription is active, the plan (monthly or annual), the renewal or end dates, whether there is a billing problem and the platform where you bought it. If you bought it on the web, we also keep the subscription's Stripe identifier, only so we can cancel it if you delete your account.",
+              "RevenueCat: unifies the subscription status across iOS, Android and the web as a processor. It receives your Gotty account identifier and your purchase data; we don't send it your email or username as customer data.",
+              "Stripe: is the seller and payment processor on the web. To issue the receipt it receives your account email, which is sent, through RevenueCat, when a web payment starts so the payment page doesn't ask for it.",
+              "Apple and Google: are the sellers of purchases made in the App Store and Google Play, under their own privacy policies.",
+              "Retention: subscription data is kept while the account exists; when you delete it, it is archived with the rest of the account history under the retention policy described below."
+            ]
+          },
+          {
             "heading": "Service providers and sharing",
             "paragraphs": [
               "We share information with service providers that host the API, database, email delivery, push notification delivery, authentication, analytics, advertising, error monitoring, and website infrastructure. They process information on our instructions or under their own applicable privacy policies. We may also disclose information when required by law, to protect users and the service, or as part of a business transfer."
@@ -412,7 +425,7 @@
         "label": "Legal",
         "title": "Terms of service",
         "description": "The rules that apply when you use Gotty's website and apps.",
-        "lastUpdated": "Last updated: September 23, 2026",
+        "lastUpdated": "Last updated: November 15, 2026",
         "sections": [
           {
             "heading": "The service",
@@ -445,6 +458,15 @@
             ]
           },
           {
+            "heading": "Gotty Plus",
+            "paragraphs": [
+              "Gotty Plus is an optional paid subscription, monthly or annual, tied to your Gotty account. Today it lets you use Gotty without ads and it may add more perks.",
+              "The subscription renews automatically at the end of each period until you cancel it. It is managed and cancelled where you bought it: in the App Store, in Google Play or, if you bought it on the web, in the web payment portal you reach from the \"Manage\" option in Gotty Plus. If you cancel, you keep access until the end of the period already paid.",
+              "The seller of each purchase is Apple (App Store), Google (Google Play) or Stripe (web), and refunds are handled by that seller under its own policies. Prices may change; the seller will notify you before a new price applies to your subscription.",
+              "Deleting your Gotty account does not cancel a subscription bought in the App Store or Google Play: cancel it in the store first. A subscription bought on the web is cancelled automatically when you delete your account, with no refund for the current period."
+            ]
+          },
+          {
             "heading": "Availability and changes",
             "paragraphs": [
               "We aim to keep Gotty useful and available, but we do not promise that it will always be uninterrupted, error-free, or compatible with every device. We may change these terms or the service by publishing an updated version on this page."
@@ -464,9 +486,7 @@
           },
           {
             "heading": "Contact",
-            "paragraphs": [
-              "Questions about these terms can be sent to espeso86@gmail.com."
-            ]
+            "paragraphs": ["Questions about these terms can be sent to espeso86@gmail.com."]
           }
         ]
       },
@@ -1059,5 +1079,56 @@
         }
       }
     }
+  },
+  "plus": {
+    "plus.name": "Gotty Plus",
+    "plus.entry.subtitle.free": "No ads and more perks.",
+    "plus.entry.subtitle.active": "Your subscription is active.",
+    "plus.paywall.title": "Choose your plan",
+    "plus.paywall.benefits.title": "What's included",
+    "plus.benefit.no-ads.title": "No ads",
+    "plus.benefit.no-ads.description": "Explore, save and track your games without interruptions.",
+    "plus.paywall.plan.monthly": "Monthly",
+    "plus.paywall.plan.annual": "Annual",
+    "plus.paywall.price.per-month": "{price}/month",
+    "plus.paywall.price.per-year": "{price}/year",
+    "plus.paywall.plan.renews-monthly": "Renews every month",
+    "plus.paywall.plan.renews-annually": "Renews every year",
+    "plus.paywall.savings.one": "1 month free",
+    "plus.paywall.savings.other": "{count} months free",
+    "plus.paywall.purchase": "Subscribe",
+    "plus.paywall.purchase.per-month": "Subscribe for {price}/month",
+    "plus.paywall.purchase.per-year": "Subscribe for {price}/year",
+    "plus.paywall.renewal.web": "Renews automatically. Cancel anytime from the \"Manage\" option in Gotty Plus.",
+    "plus.paywall.terms": "Terms",
+    "plus.paywall.privacy": "Privacy",
+    "plus.paywall.error.title": "We couldn't load Gotty Plus",
+    "plus.paywall.error.message": "Check your connection and try again.",
+    "plus.paywall.error.retry": "Try again",
+    "plus.purchase.error": "The purchase couldn't be completed. Please try again.",
+    "plus.success.title": "You're Gotty Plus!",
+    "plus.success.message": "Thanks for supporting Gotty. You won't see ads anymore.",
+    "plus.success.continue": "Continue",
+    "plus.status.plan.monthly": "Monthly plan",
+    "plus.status.plan.annual": "Annual plan",
+    "plus.status.renews": "Renews on {date}",
+    "plus.status.ends": "Ends on {date}. It won't renew.",
+    "plus.status.promotional": "Gotty Plus until {date}",
+    "plus.status.billing-issue": "We couldn't charge your renewal. Update your payment method to keep Gotty Plus.",
+    "plus.status.manage": "Manage",
+    "plus.status.manage-hint.ios": "You bought it in the iOS app. Manage it from there.",
+    "plus.status.manage-hint.android": "You bought it in the Android app. Manage it from there.",
+    "plus.status.manage-hint.web": "You bought it on the Gotty website. Manage it from there.",
+    "plus.status.manage.error": "Subscription management couldn't be opened. Please try again.",
+    "plus.activating.title": "Activating Gotty Plus",
+    "plus.activating.message": "We're confirming your payment. It will only take a moment.",
+    "plus.activating.timeout": "We received your payment, but activation is taking longer than usual. Check again in a few minutes.",
+    "plus.activating.retry": "Check again",
+    "plus.guest.title": "Sign in to go Plus",
+    "plus.guest.message": "Gotty Plus is tied to your account so you can enjoy it on all your devices.",
+    "plus.settings.cta.free": "See Gotty Plus",
+    "plus.settings.cta.active": "View subscription",
+    "ads.remove-ads": "Remove ads",
+    "adblock.go-plus": "Go Plus"
   }
 }

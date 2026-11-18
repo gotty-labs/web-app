@@ -48,6 +48,10 @@ export const InternalCode = {
   ACHIEVEMENT_NOT_FOUND: 50073,
   // Platform
   WEB_PLATFORM_NOT_ALLOWED: 50080,
+  // Paid plan (no web call site uses them yet: the paywall endpoints never answer them
+  // to the web, they guard future paid-only endpoints and the bot retry route).
+  SUBSCRIPTION_REQUIRED: 50090,
+  SUBSCRIPTION_ACCOUNT_NOT_DELETED: 50091,
   // Request / validation
   REQUEST_DATA_INVALID: 50020,
   // Persistence

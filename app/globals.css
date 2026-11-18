@@ -52,6 +52,10 @@
   /* Semantic success (achievement toggle + progress): alias of completed progress. */
   --color-success: var(--progress-completed);
   --color-success-foreground: var(--progress-completed-foreground);
+  /* Moki --color-warning: attention states that are not errors (e.g. a paid plan in its
+     billing grace period). */
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -114,6 +118,15 @@
   --progress-blocked-foreground: oklch(0.985 0 0);
   --progress-completed: oklch(0.6 0.16 150);
   --progress-completed-foreground: oklch(0.985 0 0);
+  --warning: #f5a524;
+  --warning-foreground: #131319;
+  /* Gotty Plus plan card (Moki «PlusPlanCard»): brand primary fading into the page. */
+  --plus-card-gradient: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 35%, var(--background)) 55%,
+    var(--background) 100%
+  );
   --filter-header-expanded-height: 5rem;
   --filter-header-collapsed-height: 3rem;
   --filter-panel-max-height: min(62svh, 34rem);
@@ -206,6 +219,8 @@
   --progress-blocked-foreground: oklch(0.985 0 0);
   --progress-completed: oklch(0.65 0.16 150);
   --progress-completed-foreground: oklch(0.985 0 0);
+  --warning: #f5a524;
+  --warning-foreground: #131319;
 }
 
 /* Landing-only animation tokens (marketing zone). `animate-marquee` scrolls a
@@ -226,6 +241,22 @@
   --shadow-card-hover: 0 12px 32px oklch(0 0 0 / 70%);
 
   --animate-marquee: marquee 45s linear infinite;
+
+  /* Gotty Plus (Moki card 30) — design-system type sizes the web lacked: the pixel
+     «Gotty Plus» name on the plan card (display-large), its price (heading-medium) and
+     the annual plan's savings tag (caption-small). */
+  --text-display-large: 2.125rem;
+  --text-display-large--line-height: 2.25rem;
+  --text-heading-medium: 1.375rem;
+  --text-heading-medium--line-height: 1.75rem;
+  --text-caption-small: 0.6875rem;
+  --text-caption-small--line-height: 0.875rem;
+  /* Plan card: minimum height (grows with zoomed text) and the tilted brand-mark art. */
+  --spacing-plus-card: 10.5rem;
+  --spacing-plus-card-art-width: 11.625rem;
+  --spacing-plus-card-art-height: 7.75rem;
+  /* «What's included»: a benefit's minimum column; two columns once two fit. */
+  --spacing-plus-benefit: 15.625rem;
 
   @keyframes marquee {
     to {

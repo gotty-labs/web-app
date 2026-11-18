@@ -208,3 +208,20 @@ export const consoleTypeSchema = z.enum([
   'COMPUTER',
 ])
 export type ConsoleType = z.infer<typeof consoleTypeSchema>
+
+/** Subscription period of the paid plan (`subscription.plan`). */
+export const subscriptionPlanSchema = z.enum(['monthly', 'annual'])
+export type SubscriptionPlan = z.infer<typeof subscriptionPlanSchema>
+
+/**
+ * Where the paid plan was bought (`subscription.store`). `promotional` = courtesy grant;
+ * `test_store` = RevenueCat Test Store (development only, never returned in production).
+ */
+export const subscriptionStoreSchema = z.enum([
+  'app_store',
+  'play_store',
+  'stripe',
+  'promotional',
+  'test_store',
+])
+export type SubscriptionStore = z.infer<typeof subscriptionStoreSchema>

@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Spinner } from '@/components/ui/spinner'
 import { AppTopBar } from '@/components/app-top-bar'
 import { authPromptStore, useSession } from '@/features/auth'
+import { SettingsPlusCard } from '@/features/subscription'
 import { useReportError } from '@/hooks/use-report-error'
 import { useDictionary } from '@/lib/i18n/hooks/use-i18n'
 
@@ -65,6 +66,9 @@ export function SettingsView() {
       <AppTopBar />
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 md:p-6">
         <h1 className="font-heading text-2xl font-semibold">{s.title}</h1>
+
+        {/* Members only (guests keep their own card and enter from the sidebar). */}
+        <SettingsPlusCard />
 
         {isGuest && (
           <Card>

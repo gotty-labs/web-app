@@ -10,7 +10,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { MessageSquareIcon, MonitorIcon } from 'lucide-react'
+import { GemIcon, MessageSquareIcon, MonitorIcon } from 'lucide-react'
 
 import { BrandMark } from '@/components/brand-mark'
 import { Badge } from '@/components/ui/badge'
@@ -31,7 +31,9 @@ import {
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { PlusEntryLink } from '@/features/subscription'
 import { useConsoleVisibility } from '@/hooks/use-console-visibility'
+import { PLUS_PATH } from '@/lib/config/paywall'
 import { useDictionary } from '@/lib/i18n/hooks/use-i18n'
 
 import { NAV_ITEMS } from '../config/shell'
@@ -110,6 +112,25 @@ export function AppSidebar() {
             <SidebarGroupLabel>{dict.app.nav.options}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
+                {/* Gotty Plus: first option, in the brand primary to stand apart. Guests
+                    get the auth prompt first (see `PlusEntryLink`). */}
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === PLUS_PATH}
+                    tooltip={dict.plus['plus.name']}
+                    className="font-semibold text-primary hover:text-primary active:text-primary data-active:text-primary"
+                  >
+                    <PlusEntryLink
+                      source="sidebar"
+                      data-testid="link.nav.plus"
+                      onClick={closeMobile}
+                    >
+                      <GemIcon />
+                      <span>{dict.plus['plus.name']}</span>
+                    </PlusEntryLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     onClick={() => {

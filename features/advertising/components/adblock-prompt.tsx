@@ -2,6 +2,8 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { AppImage } from '@/components/app-image'
 import { Button } from '@/components/ui/button'
@@ -20,16 +22,20 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { useIsMobile } from '@/hooks/use-mobile'
+import { PLUS_PATH, plusHref } from '@/lib/config/paywall'
 import { useDictionary } from '@/lib/i18n/hooks/use-i18n'
 import { cn } from '@/lib/utils'
 
 import { ADBLOCK_SUPPORT_HEADER_IMAGE } from '../config/adblock'
 import { useAdBlockStatus } from '../hooks/use-adblock-status'
 import { useAdvertising } from '../hooks/use-advertising'
+import { useGoPlus } from '../hooks/use-go-plus'
 import { adBlockPreferenceStore } from '../stores/adblock-store'
 
 function AdBlockPromptBody({ mobile = false }: { mobile?: boolean }) {
-  const t = useDictionary().app.adBlockPrompt
+  const dict = useDictionary()
+  const t = dict.app.adBlockPrompt
+  const goPlus = useGoPlus()
 
   return (
     <>
@@ -67,9 +73,23 @@ function AdBlockPromptBody({ mobile = false }: { mobile?: boolean }) {
           )}
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
           <Button size="lg" className="w-full" onClick={() => window.location.reload()}>
             {t.reload}
+          </Button>
+          {/* Going Plus does NOT store the «continue» choice: back on another screen
+              without the paid plan, the notice shows again. */}
+          <Button variant="outline" size="lg" className="w-full" asChild>
+            <Link
+              href={plusHref('adblock_prompt')}
+              onClick={(event) => {
+                if (!goPlus) return
+                event.preventDefault()
+                goPlus('adblock_prompt')
+              }}
+            >
+              {dict.plus['adblock.go-plus']}
+            </Link>
           </Button>
           <Button variant="ghost" className="w-full" onClick={adBlockPreferenceStore.continue}>
             {t.continue}
@@ -89,7 +109,9 @@ export function AdBlockPrompt() {
     adBlockPreferenceStore.getSnapshot,
     adBlockPreferenceStore.getServerSnapshot,
   )
-  const open = advertising.enabled && status === 'blocked' && !continued
+  // Never over the paywall itself: that is where «Go Plus» leads.
+  const onPlus = usePathname() === PLUS_PATH
+  const open = advertising.enabled && status === 'blocked' && !continued && !onPlus
 
   if (isMobile) {
     return (

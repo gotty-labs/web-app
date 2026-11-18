@@ -10,6 +10,8 @@ import { z } from 'zod'
 
 import { appVersionStatusSchema, platformSchema } from '../enums'
 
+import { subscriptionSchema } from './subscription'
+
 export const startupSchema = z.object({
   version: z
     .object({
@@ -22,5 +24,8 @@ export const startupSchema = z.object({
     })
     .optional(),
   needVerifiedEmail: z.boolean(),
+  // Absent when the backend could not resolve the paid plan: clients treat that as a
+  // failed lookup and fall back to the last known state.
+  subscription: subscriptionSchema.optional(),
 })
 export type Startup = z.infer<typeof startupSchema>

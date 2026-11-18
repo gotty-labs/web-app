@@ -19,6 +19,9 @@ const buttonVariants = cva(
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
         link: 'text-primary underline-offset-4 hover:underline',
+        // High-contrast light surface (Moki decision 38): the paywall's buy action next
+        // to the violet plan card. Inverts the theme's foreground/background.
+        contrast: 'bg-foreground text-background hover:bg-foreground/85',
       },
       size: {
         default:

@@ -320,7 +320,7 @@
         "label": "Legal",
         "title": "Política de privacidad",
         "description": "Cómo Gotty recopila, utiliza, comparte y protege la información cuando usas nuestra web y nuestras aplicaciones.",
-        "lastUpdated": "Última actualización: 7 de noviembre de 2026",
+        "lastUpdated": "Última actualización: 15 de noviembre de 2026",
         "sections": [
           {
             "heading": "Quiénes somos",
@@ -377,6 +377,19 @@
             ]
           },
           {
+            "heading": "Gotty Plus",
+            "paragraphs": [
+              "Si te suscribes a Gotty Plus, tratamos los datos de la suscripción necesarios para darte acceso en todos tus dispositivos. No tratamos ni guardamos datos de pago: los gestiona el vendedor de cada compra."
+            ],
+            "bullets": [
+              "Datos que tratamos: si la suscripción está activa, el plan (mensual o anual), las fechas de renovación o de fin, si hay un problema de cobro y la plataforma donde la compraste. Si la compraste en la web, guardamos además el identificador de la suscripción en Stripe, solo para poder cancelarla si eliminas tu cuenta.",
+              "RevenueCat: unifica el estado de la suscripción en iOS, Android y web como encargado del tratamiento. Recibe el identificador de tu cuenta de Gotty y los datos de tus compras; no le enviamos tu email ni tu nombre de usuario como datos de cliente.",
+              "Stripe: es el vendedor y procesador de los pagos en la web. Para emitir el justificante recibe el email de tu cuenta, que se envía, a través de RevenueCat, al iniciar el pago web para que la página de pago no te lo pida.",
+              "Apple y Google: son los vendedores de las compras hechas en App Store y en Google Play, conforme a sus propias políticas de privacidad.",
+              "Conservación: los datos de la suscripción se conservan mientras exista la cuenta; al eliminarla se archivan con el resto del histórico de la cuenta según la política de conservación descrita más abajo."
+            ]
+          },
+          {
             "heading": "Proveedores y comunicaciones",
             "paragraphs": [
               "Compartimos información con proveedores que alojan la API, la base de datos, el envío de emails, el envío de notificaciones push, la autenticación, la analítica, la publicidad, la monitorización de errores y la infraestructura web. La tratan siguiendo nuestras instrucciones o conforme a sus propias políticas de privacidad aplicables. También podemos comunicar información cuando lo exija la ley, para proteger a los usuarios y el servicio o como parte de una operación empresarial."
@@ -412,7 +425,7 @@
         "label": "Legal",
         "title": "Términos del servicio",
         "description": "Las reglas aplicables cuando utilizas la web y las aplicaciones de Gotty.",
-        "lastUpdated": "Última actualización: 23 de septiembre de 2026",
+        "lastUpdated": "Última actualización: 15 de noviembre de 2026",
         "sections": [
           {
             "heading": "El servicio",
@@ -445,6 +458,15 @@
             ]
           },
           {
+            "heading": "Gotty Plus",
+            "paragraphs": [
+              "Gotty Plus es una suscripción opcional de pago, mensual o anual, ligada a tu cuenta de Gotty. Hoy incluye usar Gotty sin anuncios y puede incorporar más ventajas.",
+              "La suscripción se renueva automáticamente al final de cada periodo hasta que la canceles. Se gestiona y se cancela donde la compraste: en App Store, en Google Play o, si la compraste en la web, en el portal de pago web al que accedes desde la opción «Gestionar» de Gotty Plus. Si la cancelas, mantienes el acceso hasta el final del periodo ya pagado.",
+              "El vendedor de cada compra es Apple (App Store), Google (Google Play) o Stripe (web), y los reembolsos los tramita ese vendedor según sus propias políticas. Los precios pueden cambiar; el vendedor te avisará antes de que un nuevo precio se aplique a tu suscripción.",
+              "Eliminar tu cuenta de Gotty no cancela una suscripción comprada en App Store o Google Play: cancélala antes en la tienda. Una suscripción comprada en la web se cancela automáticamente al eliminar la cuenta, sin reembolso del periodo en curso."
+            ]
+          },
+          {
             "heading": "Disponibilidad y cambios",
             "paragraphs": [
               "Intentamos que Gotty sea útil y esté disponible, pero no prometemos que funcione siempre sin interrupciones, errores o compatibilidad con todos los dispositivos. Podemos modificar estos términos o el servicio publicando una versión actualizada en esta página."
@@ -464,9 +486,7 @@
           },
           {
             "heading": "Contacto",
-            "paragraphs": [
-              "Puedes enviar preguntas sobre estos términos a espeso86@gmail.com."
-            ]
+            "paragraphs": ["Puedes enviar preguntas sobre estos términos a espeso86@gmail.com."]
           }
         ]
       },
@@ -1059,5 +1079,56 @@
         }
       }
     }
+  },
+  "plus": {
+    "plus.name": "Gotty Plus",
+    "plus.entry.subtitle.free": "Sin anuncios y más ventajas.",
+    "plus.entry.subtitle.active": "Tu suscripción está activa.",
+    "plus.paywall.title": "Elige tu plan",
+    "plus.paywall.benefits.title": "Qué incluye",
+    "plus.benefit.no-ads.title": "Sin anuncios",
+    "plus.benefit.no-ads.description": "Explora, guarda y sigue tus juegos sin interrupciones.",
+    "plus.paywall.plan.monthly": "Mensual",
+    "plus.paywall.plan.annual": "Anual",
+    "plus.paywall.price.per-month": "{price}/mes",
+    "plus.paywall.price.per-year": "{price}/año",
+    "plus.paywall.plan.renews-monthly": "Se renueva cada mes",
+    "plus.paywall.plan.renews-annually": "Se renueva cada año",
+    "plus.paywall.savings.one": "1 mes gratis",
+    "plus.paywall.savings.other": "{count} meses gratis",
+    "plus.paywall.purchase": "Suscribirme",
+    "plus.paywall.purchase.per-month": "Suscribirme por {price}/mes",
+    "plus.paywall.purchase.per-year": "Suscribirme por {price}/año",
+    "plus.paywall.renewal.web": "Renovación automática. Cancela cuando quieras desde la opción «Gestionar» de Gotty Plus.",
+    "plus.paywall.terms": "Términos",
+    "plus.paywall.privacy": "Privacidad",
+    "plus.paywall.error.title": "No hemos podido cargar Gotty Plus",
+    "plus.paywall.error.message": "Comprueba tu conexión e inténtalo de nuevo.",
+    "plus.paywall.error.retry": "Reintentar",
+    "plus.purchase.error": "No se ha podido completar la compra. Inténtalo de nuevo.",
+    "plus.success.title": "¡Ya eres Gotty Plus!",
+    "plus.success.message": "Gracias por apoyar a Gotty. Ya no verás anuncios.",
+    "plus.success.continue": "Continuar",
+    "plus.status.plan.monthly": "Plan mensual",
+    "plus.status.plan.annual": "Plan anual",
+    "plus.status.renews": "Se renueva el {date}",
+    "plus.status.ends": "Termina el {date}. No se renovará.",
+    "plus.status.promotional": "Gotty Plus hasta el {date}",
+    "plus.status.billing-issue": "No hemos podido cobrar la renovación. Actualiza tu método de pago para no perder Gotty Plus.",
+    "plus.status.manage": "Gestionar",
+    "plus.status.manage-hint.ios": "La compraste en la app de iOS. Gestiónala desde allí.",
+    "plus.status.manage-hint.android": "La compraste en la app de Android. Gestiónala desde allí.",
+    "plus.status.manage-hint.web": "La compraste en la web de Gotty. Gestiónala desde allí.",
+    "plus.status.manage.error": "No se ha podido abrir la gestión de la suscripción. Inténtalo de nuevo.",
+    "plus.activating.title": "Activando Gotty Plus",
+    "plus.activating.message": "Estamos confirmando tu pago. Tardará solo un momento.",
+    "plus.activating.timeout": "Hemos recibido tu pago, pero la activación está tardando más de lo normal. Vuelve a comprobarlo en unos minutos.",
+    "plus.activating.retry": "Comprobar de nuevo",
+    "plus.guest.title": "Inicia sesión para hacerte Plus",
+    "plus.guest.message": "Gotty Plus va ligado a tu cuenta para que lo disfrutes en todos tus dispositivos.",
+    "plus.settings.cta.free": "Ver Gotty Plus",
+    "plus.settings.cta.active": "Ver suscripción",
+    "ads.remove-ads": "Quitar anuncios",
+    "adblock.go-plus": "Hazte Plus"
   }
 }

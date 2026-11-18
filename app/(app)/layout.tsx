@@ -14,9 +14,9 @@ import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ErrorProvider } from '@/contexts/error-provider'
 import { StartupProvider } from '@/features/app-config'
-import { AdvertisingProvider } from '@/features/advertising'
 import { AuthGate, SessionProvider } from '@/features/auth'
 import { AppShell } from '@/features/shell'
+import { SubscriptionAdvertisingProvider, SubscriptionProvider } from '@/features/subscription'
 import { getDictionary } from '@/lib/i18n'
 import { I18nProvider } from '@/lib/i18n/contexts/i18n-provider'
 import { getServerLocale } from '@/lib/i18n/server'
@@ -43,12 +43,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               <SessionProvider>
                 <TooltipProvider>
                   <AuthGate>
-                    {/* NOTE: pass the paid entitlement to `disabled` when the backend ships it. */}
-                    <AdvertisingProvider disabled={false}>
-                      <StartupProvider>
-                        <AppShell>{children}</AppShell>
-                      </StartupProvider>
-                    </AdvertisingProvider>
+                    {/* Startup first: it carries this entry's paid-plan state, which
+                        decides whether the ad provider may load at all. */}
+                    <StartupProvider>
+                      <SubscriptionProvider>
+                        <SubscriptionAdvertisingProvider>
+                          <AppShell>{children}</AppShell>
+                        </SubscriptionAdvertisingProvider>
+                      </SubscriptionProvider>
+                    </StartupProvider>
                   </AuthGate>
                   <Toaster theme="dark" position="top-center" />
                 </TooltipProvider>
