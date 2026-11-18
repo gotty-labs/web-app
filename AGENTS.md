@@ -11,6 +11,17 @@ Follow Conventions so every
 feature looks the same. When in doubt, read the official Next.js (`node_modules/next/dist/docs/`)
 or shadcn docs first — this stack is ahead of training data.
 
+## Agent rules (`.agents/rules/`)
+
+- Commits, pushes, pull requests and branch changes follow [`version-control`](.agents/rules/version-control.md):
+  never commit, and never ask or offer to commit, unless the user explicitly asks.
+- User-visible work follows [`ui-parity`](.agents/rules/ui-parity.md): 1:1 with the Cardinal card and
+  the Moki `Web desktop` / `Web responsive` artboards, verified by measuring browser captures at 1440
+  and 390 px in `es` and `en`; differences are reported.
+- Cross-feature communication follows [`state-and-events`](.agents/rules/state-and-events.md): URL,
+  returned results or local state for instructions; a global store only for shared state or a single
+  app-wide surface.
+
 ## Architecture (the big picture)
 
 - Three zones: **`(marketing)`** = static landing `/` (en) + `/es` (es) + SEO `/games/[slug]` (public, ISR);

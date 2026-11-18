@@ -1,11 +1,13 @@
 ---
 name: commit
-description: Commit all pending repository changes in logical groups using Gotty's fixed Conventional Commits policy. Use when the user asks to commit, create commits, group changes into commits, or finish local work without pushing.
+description: Commit all pending repository changes in logical groups using Gotty's fixed Conventional Commits policy. Run only when the user explicitly asks to commit or create commits in the current request; never on an agent's own initiative and never offered at the end of a task. Not for pushing, branch management, or rewriting history unless explicitly requested.
 ---
 
 # Commit Pending Changes
 
 Commit staged, unstaged, and untracked work in coherent groups without changing the implementation.
+
+Run this skill only when the user explicitly asks to commit in the current request (see [`version-control`](../../rules/version-control.md)). Agents never commit on their own initiative and never ask or offer to commit when a task ends; approval covers only that request.
 
 ## Project convention
 
@@ -21,19 +23,19 @@ Use exactly:
 
 Choose the type from the change's intent:
 
-| Type | Use for |
-| --- | --- |
-| `feat` | New user-visible behavior or capability |
-| `fix` | Correcting faulty behavior |
-| `refactor` | Restructuring without changing behavior |
-| `chore` | Repository maintenance, agent configuration, or non-product work |
-| `docs` | Documentation-only changes |
-| `test` | Test-only additions or corrections |
-| `build` | Build system or dependency configuration |
-| `ci` | Continuous-integration configuration |
-| `style` | Formatting-only changes |
-| `perf` | Performance improvements |
-| `revert` | Reverting an earlier commit |
+| Type       | Use for                                                          |
+| ---------- | ---------------------------------------------------------------- |
+| `feat`     | New user-visible behavior or capability                          |
+| `fix`      | Correcting faulty behavior                                       |
+| `refactor` | Restructuring without changing behavior                          |
+| `chore`    | Repository maintenance, agent configuration, or non-product work |
+| `docs`     | Documentation-only changes                                       |
+| `test`     | Test-only additions or corrections                               |
+| `build`    | Build system or dependency configuration                         |
+| `ci`       | Continuous-integration configuration                             |
+| `style`    | Formatting-only changes                                          |
+| `perf`     | Performance improvements                                         |
+| `revert`   | Reverting an earlier commit                                      |
 
 Do not use `create`, `update`, or `delete` as types. Express those actions in the description with verbs such as `add`, `update`, or `remove`.
 
