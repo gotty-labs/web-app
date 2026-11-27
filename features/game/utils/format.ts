@@ -93,3 +93,24 @@ export function formatRating(value: number, locale: Locale): string {
 export function formatCount(value: number, locale: Locale): string {
   return new Intl.NumberFormat(locale).format(value)
 }
+
+/** Day and short month for the wishlist release tag, e.g. { day: "19", month: "nov" }. */
+export function formatDayMonthParts(
+  iso: string,
+  locale: Locale,
+): { day: string; month: string } | null {
+  const date = parseIsoDate(iso)
+  if (!date) return null
+  const localized = date.setLocale(locale)
+  return {
+    day: localized.toFormat('d'),
+    month: localized.toLocaleString({ month: 'short' }).replace('.', ''),
+  }
+}
+
+/** Whole hours or one decimal, locale-aware: "31", "8,5". */
+export function formatHours(hours: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: hours < 10 ? 1 : 0 }).format(
+    hours,
+  )
+}

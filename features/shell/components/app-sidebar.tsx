@@ -32,7 +32,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { PlusEntryLink } from '@/features/subscription'
-import { useConsoleVisibility } from '@/hooks/use-console-visibility'
+import { useMyConsoles } from '@/hooks/use-my-consoles'
 import { PLUS_PATH } from '@/lib/config/paywall'
 import { useDictionary } from '@/lib/i18n/hooks/use-i18n'
 
@@ -45,7 +45,8 @@ export function AppSidebar() {
   const dict = useDictionary()
   const pathname = usePathname()
   const { isMobile, setOpenMobile, state } = useSidebar()
-  const { openConsoleVisibility, appliedConsoleCount } = useConsoleVisibility()
+  const { openMyConsoles, selectedConsoleIds } = useMyConsoles()
+  const selectedConsoleCount = selectedConsoleIds.length
   const [feedbackOpen, setFeedbackOpen] = useState(false)
 
   // On mobile the sidebar is an off-canvas sheet; activating any item should dismiss
@@ -133,18 +134,19 @@ export function AppSidebar() {
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton
+                    data-testid="profile.my-consoles"
                     onClick={() => {
-                      openConsoleVisibility()
+                      openMyConsoles()
                       closeMobile()
                     }}
-                    tooltip={dict.app.nav.consoleVisibility}
+                    tooltip={dict.app.library.myConsolesTitle}
                   >
                     <MonitorIcon />
-                    <span>{dict.app.nav.consoleVisibility}</span>
+                    <span>{dict.app.library.myConsolesTitle}</span>
                   </SidebarMenuButton>
-                  {appliedConsoleCount > 0 && (
+                  {selectedConsoleCount > 0 && (
                     <SidebarMenuBadge>
-                      <Badge>{appliedConsoleCount}</Badge>
+                      <Badge>{selectedConsoleCount}</Badge>
                     </SidebarMenuBadge>
                   )}
                 </SidebarMenuItem>

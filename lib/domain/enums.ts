@@ -192,6 +192,20 @@ export type GameLibraryProgressState = z.infer<typeof gameLibraryProgressStateSc
 export const userGameLibraryStatusSchema = z.enum(['SAVED', 'WHITELIST'])
 export type UserGameLibraryStatus = z.infer<typeof userGameLibraryStatusSchema>
 
+/**
+ * `GET /game/user/library?progressGroup=` (Library shelves): `PLAYING` covers
+ * `IN_PROGRESS` and `BLOCKED`; the other two match their progress state.
+ */
+export const libraryProgressGroupSchema = z.enum(['PLAYING', 'NOT_STARTED', 'COMPLETED'])
+export type LibraryProgressGroup = z.infer<typeof libraryProgressGroupSchema>
+
+/**
+ * `GET /game/user/library?releaseGroup=` (Wishlist shelves): `RELEASED` covers the
+ * game statuses `RELEASED` and `EARLY_ACCESS`; `UPCOMING`, every other status.
+ */
+export const libraryReleaseGroupSchema = z.enum(['UPCOMING', 'RELEASED'])
+export type LibraryReleaseGroup = z.infer<typeof libraryReleaseGroupSchema>
+
 /** Origin of a game's achievement catalogue (today only Steam). */
 export const gameAchievementSourceSchema = z.enum(['STEAM'])
 export type GameAchievementSource = z.infer<typeof gameAchievementSourceSchema>

@@ -77,7 +77,6 @@ export const gameFilterOptionsSchema = z.object({
       id: z.string(),
       media: gameConsoleMediaSchema,
       name: z.string(),
-      excluded: z.boolean(),
     }),
   ),
 })
@@ -104,6 +103,25 @@ export const gameLibrarySchema = gameSummarySchema.extend({
   achievedAchievementsCount: z.number().int().min(0).optional().default(0),
 })
 export type GameLibrary = z.infer<typeof gameLibrarySchema>
+
+/**
+ * `GET /game/user/library/summary` — games per shelf, grouped with the same rules as
+ * the `progressGroup` / `releaseGroup` filters. `total` is the sum of its groups.
+ */
+export const librarySummarySchema = z.object({
+  saved: z.object({
+    total: z.number().int().min(0),
+    playing: z.number().int().min(0),
+    notStarted: z.number().int().min(0),
+    completed: z.number().int().min(0),
+  }),
+  wishlist: z.object({
+    total: z.number().int().min(0),
+    upcoming: z.number().int().min(0),
+    released: z.number().int().min(0),
+  }),
+})
+export type LibrarySummary = z.infer<typeof librarySummarySchema>
 
 const gameMediaSchema = z.object({
   artworks: z.array(z.string()),

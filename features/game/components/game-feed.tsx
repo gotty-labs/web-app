@@ -21,7 +21,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useConsoleVisibility } from '@/hooks/use-console-visibility'
+import { useMyConsoles } from '@/hooks/use-my-consoles'
 import { appPromotionStore } from '@/features/app-promotion'
 import type { GameSection } from '@/lib/domain/enums'
 import type { GameFeedSection } from '@/lib/domain/models'
@@ -61,8 +61,8 @@ function FeedSkeleton() {
 export function GameFeed() {
   const dict = useDictionary()
   const toMessage = useErrorMessage()
-  const { visibilityRevision } = useConsoleVisibility()
-  const { loading, sections, error, reload } = useFeed(visibilityRevision)
+  const { revision: myConsolesRevision } = useMyConsoles()
+  const { loading, sections, error, reload } = useFeed(myConsolesRevision)
   const [seeAll, setSeeAll] = useState<{ section: GameSection; title: string } | null>(null)
 
   // "See all" starts from page one, and only for sections with more games beyond the

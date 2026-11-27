@@ -25,10 +25,12 @@ import {
   gameLibraryListSchema,
   gameLibraryStateSchema,
   gameLibrarySchema,
+  librarySummarySchema,
   paginated,
   type GameLibrary,
   type GameLibraryList,
   type GameLibraryState,
+  type LibrarySummary,
   type Paginated,
 } from '@/lib/domain/models'
 
@@ -71,6 +73,15 @@ export function getLibrary(input: GetUserLibraryInput = {}): Promise<Paginated<G
     path: '/game/user/library',
     query: getUserLibraryInputSchema.parse(input),
     schema: paginated(gameLibrarySchema),
+  })
+}
+
+/** How many games the member has in each Library and Wishlist shelf. */
+export function getLibrarySummary(): Promise<LibrarySummary> {
+  return authedRequest({
+    method: 'GET',
+    path: '/game/user/library/summary',
+    schema: librarySummarySchema,
   })
 }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 import { Layers3Icon, PlusIcon, Trash2Icon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -44,6 +44,15 @@ export function LibraryListSelector({
     scrollLeft: 0,
     startX: 0,
   })
+
+  // The selected chip shows its delete action: keep the whole chip in view (card 2.1).
+  useEffect(() => {
+    if (!selectedListId || loading) return
+    const chip = scrollRef.current?.querySelector<HTMLElement>(
+      `[data-list-chip="${CSS.escape(selectedListId)}"]`,
+    )
+    chip?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [selectedListId, loading])
 
   function startDragging(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse' || event.button !== 0) return
@@ -100,7 +109,7 @@ export function LibraryListSelector({
       onPointerMove={dragScroll}
       onPointerUp={stopDragging}
       onPointerCancel={stopDragging}
-      className="-mx-4 cursor-grab touch-pan-x overflow-x-auto px-4 py-1 select-none active:cursor-grabbing [scrollbar-width:none] md:-mx-6 md:px-6 [&::-webkit-scrollbar]:hidden"
+      className="-mx-4 scroll-px-4 cursor-grab touch-pan-x overflow-x-auto px-4 py-1 md:scroll-px-6 select-none active:cursor-grabbing [scrollbar-width:none] md:-mx-6 md:px-6 [&::-webkit-scrollbar]:hidden"
     >
       <div className="flex min-w-max items-center gap-2" role="group" aria-label={t.listsLabel}>
         {loading ? (
@@ -130,6 +139,7 @@ export function LibraryListSelector({
             return (
               <div
                 key={list.id}
+                data-list-chip={list.id}
                 className={cn(
                   'group/list flex items-center rounded-full border-2 bg-muted transition-transform',
                   selected ? 'scale-[1.03]' : 'border-transparent',

@@ -4,10 +4,11 @@ export {
   startVerifyEmail,
   verifyEmail,
   changePassword,
-  setConsoleExclusions,
+  getOwnedConsoles,
+  setOwnedConsoles,
 } from './services/profile'
 
 // UI (Phase 5, Slice G).
 export { SettingsView } from './components/settings-view'
-export { ConsoleVisibilityModal } from './components/console-visibility-modal'
+export { MyConsolesSheet } from './components/my-consoles-sheet'
 export { useNeedsEmailVerification } from './hooks/use-needs-email-verification'

@@ -5,6 +5,7 @@ export {
   getLibraryLists,
   createLibraryList,
   getLibrary,
+  getLibrarySummary,
   updateLibraryList,
   syncGameLibraryLists,
   deleteLibraryList,
@@ -18,4 +19,6 @@ export { getSitemapEntries, getPublicGame, SEO_REVALIDATE_SECONDS } from './serv
 export { GameFeed } from './components/game-feed'
 export { GameSearch } from './components/game-search'
 export { GameLibrary } from './components/game-library'
+export type { LibraryView } from './hooks/use-library-showcase'
+export { parseShelfParam } from './utils/library-showcase'
 export { ProgressUpdateModal } from './components/progress-update-modal'
