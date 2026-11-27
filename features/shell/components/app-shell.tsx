@@ -13,7 +13,7 @@
 import type { ReactNode } from 'react'
 
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
-import { ConsoleVisibilityProvider } from '@/contexts/console-visibility-provider'
+import { MyConsolesProvider } from '@/contexts/my-consoles-provider'
 import { AppDownloadPrompt } from '@/features/app-promotion'
 import { AdBlockPrompt } from '@/features/advertising'
 import { AuthPrompt } from '@/features/auth'
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useStartupAuthPrompt()
 
   return (
-    <ConsoleVisibilityProvider>
+    <MyConsolesProvider>
       <SidebarProvider>
         <AppSidebar />
         {/* min-w-0 lets this flex child shrink instead of expanding to the carousel's
@@ -41,6 +41,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AdBlockPrompt />
         <AuthPrompt />
       </SidebarProvider>
-    </ConsoleVisibilityProvider>
+    </MyConsolesProvider>
   )
 }

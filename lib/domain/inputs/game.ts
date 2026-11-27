@@ -7,6 +7,8 @@ import { z } from 'zod'
 import {
   gameLibraryProgressStateSchema,
   gameSectionSchema,
+  libraryProgressGroupSchema,
+  libraryReleaseGroupSchema,
   userGameLibraryStatusSchema,
 } from '../enums'
 import { cursorPaginationSchema } from './common'
@@ -25,11 +27,26 @@ export const gameFilterSectionInputSchema = cursorPaginationSchema.extend({
 })
 export type GameFilterSectionInput = z.infer<typeof gameFilterSectionInputSchema>
 
-/** `GET /game/user/library` — filter the user's library. */
-export const getUserLibraryInputSchema = cursorPaginationSchema.extend({
-  status: userGameLibraryStatusSchema.optional(),
-  listId: z.string().optional(),
-})
+/**
+ * `GET /game/user/library` — filter the user's library. `progressGroup` only goes
+ * with `status: SAVED` and `releaseGroup` only with `status: WHITELIST`, never with
+ * `listId` nor together (the backend answers 50020). A cursor only pages the same
+ * filters it came from.
+ */
+export const getUserLibraryInputSchema = cursorPaginationSchema
+  .extend({
+    status: userGameLibraryStatusSchema.optional(),
+    listId: z.string().optional(),
+    progressGroup: libraryProgressGroupSchema.optional(),
+    releaseGroup: libraryReleaseGroupSchema.optional(),
+  })
+  .refine(
+    (input) =>
+      (!input.progressGroup || (input.status === 'SAVED' && !input.listId)) &&
+      (!input.releaseGroup || (input.status === 'WHITELIST' && !input.listId)) &&
+      !(input.progressGroup && input.releaseGroup),
+    { message: 'Invalid library group filter' },
+  )
 export type GetUserLibraryInput = z.infer<typeof getUserLibraryInputSchema>
 
 /** Backend `HexColorValidator`: accepts `#RGB` or `#RRGGBB`. */

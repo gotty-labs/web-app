@@ -7,7 +7,7 @@
  * Lives in top-level `components/` (not a feature) because it's cross-feature chrome:
  * game/profile screens render it, and putting it in `features/shell` would create a
  * shell↔profile↔game import cycle. Must be inside `SidebarProvider` (uses `useSidebar`)
- * and `ConsoleVisibilityProvider` (both mounted by `AppShell`).
+ * and `MyConsolesProvider` (both mounted by `AppShell`).
  */
 'use client'
 
@@ -18,7 +18,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useSidebar } from '@/components/ui/sidebar'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useConsoleVisibility } from '@/hooks/use-console-visibility'
+import { useMyConsoles } from '@/hooks/use-my-consoles'
 import { useDictionary } from '@/lib/i18n/hooks/use-i18n'
 import { cn } from '@/lib/utils'
 
@@ -43,7 +43,7 @@ export function AppTopBar({
   headerRef?: Ref<HTMLElement>
 }) {
   const { toggleSidebar } = useSidebar()
-  const { appliedConsoleCount } = useConsoleVisibility()
+  const { selectedConsoleIds } = useMyConsoles()
   const dict = useDictionary()
 
   return (
@@ -71,9 +71,9 @@ export function AppTopBar({
               className="relative shrink-0"
             >
               <MenuIcon />
-              {/* While the sidebar is off-canvas, flags that its console visibility item
+              {/* While the sidebar is off-canvas, flags that its «My consoles» item
                   limits the feed (that item shows the count). */}
-              {appliedConsoleCount > 0 && (
+              {selectedConsoleIds.length > 0 && (
                 <Badge aria-hidden className="absolute top-1 right-1 size-2 p-0 md:hidden" />
               )}
             </Button>

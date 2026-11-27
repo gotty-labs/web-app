@@ -1,7 +1,7 @@
 /**
  * Open state of the auth prompt (the `AuthModal` shown over a guest session), as an
  * observable store so any feature can raise it without prop-drilling — a guest tapping
- * "Sign in" on the library, a gated console-visibility click, the detail page's "Sign in
+ * "Sign in" on the library, a gated «My consoles» click, the detail page's "Sign in
  * to save" — and a single mounted `AuthPrompt` renders it.
  *
  * Besides those explicit requests, guests get the prompt once at the start of a visit

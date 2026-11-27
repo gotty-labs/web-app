@@ -258,6 +258,65 @@
   /* «What's included»: a benefit's minimum column; two columns once two fit. */
   --spacing-plus-benefit: 15.625rem;
 
+  /* Library showcase (card «Biblioteca como vitrina», Moki `Components · Biblioteca
+     como vitrina · Web`). Desktop values from the `/web` components, compact values
+     (below `lg`, where shelves scroll sideways) from the responsive artboards.
+     The scrim is the design system's (black at 70%) and shades boxes, plank and discs. */
+  --color-scrim: oklch(0 0 0 / 70%);
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 0.75rem;
+  /* Pixel titles: shelf name (display-small) and the detail's figures (display-medium). */
+  --text-display-small: 1.25rem;
+  --text-display-small--line-height: 1.5rem;
+  --text-display-medium: 1.625rem;
+  --text-display-medium--line-height: 1.875rem;
+  /* A game box (cover as a case) and the gap between boxes on a shelf. */
+  --aspect-shelf-box: 160 / 214;
+  --spacing-shelf-box: 10rem;
+  --spacing-shelf-box-compact: 7rem;
+  --spacing-shelf-gap: 1.5rem;
+  --spacing-shelf-gap-compact: 0.75rem;
+  --spacing-shelf-spine: 0.5rem;
+  --spacing-shelf-spine-compact: 0.375rem;
+  /* Graphite plank: top surface, front edge and the shadow it casts. Boxes sink into
+     the surface, and signs hang from the edge, by the same overlap. Stacked shelves
+     («See all», lists) sit `shelf-stack` apart. */
+  --spacing-shelf-surface: 0.625rem;
+  --spacing-shelf-edge: 1.5rem;
+  --spacing-shelf-edge-compact: 1.375rem;
+  --spacing-shelf-cast: 1.75rem;
+  --spacing-shelf-overlap: 0.375rem;
+  --spacing-shelf-stack: 1.5rem;
+  --spacing-shelf-stack-compact: 1rem;
+  /* Sign under each box: its two threads, their inset and the two-line title box. */
+  --spacing-shelf-thread: 0.75rem;
+  --spacing-shelf-thread-inset: 1.75rem;
+  --spacing-shelf-thread-inset-compact: 1.25rem;
+  --spacing-shelf-sign-title: 2.25rem;
+  --spacing-shelf-sign-title-compact: 2rem;
+  /* Pendants: console disc, completed rosette (and its ribbons) and three thread lengths. */
+  --spacing-shelf-disc: 1.75rem;
+  --spacing-shelf-rosette: 1.875rem;
+  --spacing-shelf-rosette-height: 2.5rem;
+  --spacing-shelf-ribbon: 0.5625rem;
+  --spacing-shelf-ribbon-height: 1.125rem;
+  --spacing-shelf-tag: 2.125rem;
+  --spacing-shelf-thread-1: 1rem;
+  --spacing-shelf-thread-1-compact: 0.875rem;
+  --spacing-shelf-thread-2: 1.875rem;
+  --spacing-shelf-thread-2-compact: 1.6875rem;
+  --spacing-shelf-thread-3: 1.375rem;
+  --spacing-shelf-thread-3-compact: 1.25rem;
+  /* Detail sheet: the box in its header. */
+  --spacing-shelf-detail-box: 6rem;
+  --shadow-shelf-box: 0 10px 10px -6px var(--color-scrim), 0 0 0 1px var(--color-border);
+  --shadow-shelf-box-compact: 0 8px 8px -5px var(--color-scrim), 0 0 0 1px var(--color-border);
+  --shadow-shelf-sign: inset 0 0 0 1px var(--color-border), 0 6px 10px -6px var(--color-scrim);
+  --shadow-shelf-pendant: 0 2px 5px var(--color-scrim);
+  --shadow-shelf-edge:
+    inset 0 1px 0 color-mix(in oklch, var(--color-foreground) 24%, transparent),
+    inset 0 -1px 0 var(--color-scrim);
+
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -274,6 +333,49 @@
       transform: scaleX(0);
     }
   }
+}
+
+/* Library showcase surfaces (Moki `ShelfGameBox/web`, `Shelf/web · balda grafito`):
+   the case's spine and gloss over the cover, and the graphite plank's surface, front
+   edge and cast shadow. Colors are theme tokens only. */
+@utility shelf-spine {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-scrim) 80%, transparent),
+    color-mix(in oklch, var(--color-foreground) 22%, transparent) 60%,
+    color-mix(in oklch, var(--color-scrim) 35%, transparent)
+  );
+}
+@utility shelf-gloss {
+  background-image: linear-gradient(
+    112deg,
+    color-mix(in oklch, var(--color-foreground) 24%, transparent) 0%,
+    transparent 28%,
+    transparent 70%,
+    color-mix(in oklch, var(--color-foreground) 8%, transparent) 100%
+  );
+}
+@utility shelf-surface {
+  background-image: linear-gradient(180deg, var(--color-card), var(--color-secondary));
+}
+@utility shelf-edge {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-foreground) 16%, var(--color-secondary)) 0%,
+    var(--color-secondary) 45%,
+    var(--color-card) 100%
+  );
+  box-shadow: var(--shadow-shelf-edge);
+}
+@utility shelf-cast {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--color-scrim) 85%, transparent),
+    transparent
+  );
+}
+@utility shelf-thread {
+  background-color: color-mix(in oklch, var(--color-foreground) 55%, transparent);
 }
 
 @layer base {

@@ -23,8 +23,11 @@ export const verifyEmailInputSchema = z.object({
 })
 export type VerifyEmailInput = z.infer<typeof verifyEmailInputSchema>
 
-/** `PATCH /profile/console-exclusions` — Mongo console ids to exclude. */
-export const consoleExclusionsInputSchema = z.object({
-  consoleIds: z.array(z.string()),
+/**
+ * `PATCH /profile/owned-consoles` — replaces the whole «My consoles» selection. An
+ * empty array (the only form of «every console») clears it.
+ */
+export const ownedConsolesInputSchema = z.object({
+  consoleIds: z.array(z.string().min(1)),
 })
-export type ConsoleExclusionsInput = z.infer<typeof consoleExclusionsInputSchema>
+export type OwnedConsolesInput = z.infer<typeof ownedConsolesInputSchema>

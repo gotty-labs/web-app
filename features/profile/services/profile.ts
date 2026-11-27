@@ -8,14 +8,19 @@
 import { authedRequest } from '@/features/auth'
 import { voidDataSchema } from '@/lib/api/envelope'
 import {
-  consoleExclusionsInputSchema,
   feedbackInputSchema,
+  ownedConsolesInputSchema,
   verifyEmailInputSchema,
-  type ConsoleExclusionsInput,
   type FeedbackInput,
+  type OwnedConsolesInput,
   type VerifyEmailInput,
 } from '@/lib/domain/inputs'
-import { startVerifyEmailSchema, type StartVerifyEmail } from '@/lib/domain/models'
+import {
+  ownedConsolesSchema,
+  startVerifyEmailSchema,
+  type OwnedConsoles,
+  type StartVerifyEmail,
+} from '@/lib/domain/models'
 
 /** Send product feedback, omitting the optional email unless a reply is requested. */
 export async function sendFeedback(input: FeedbackInput): Promise<void> {
@@ -63,12 +68,24 @@ export async function changePassword(): Promise<void> {
   })
 }
 
-/** Set the consoles to exclude from the catalog. */
-export async function setConsoleExclusions(input: ConsoleExclusionsInput): Promise<void> {
+/** Read the «My consoles» selection; an empty list means every console applies. */
+export function getOwnedConsoles(): Promise<OwnedConsoles> {
+  return authedRequest({
+    method: 'GET',
+    path: '/profile/owned-consoles',
+    schema: ownedConsolesSchema,
+  })
+}
+
+/**
+ * Replace the «My consoles» selection. Send `[]` for «every console» (the backend also
+ * clears a selection that covers the whole catalogue).
+ */
+export async function setOwnedConsoles(input: OwnedConsolesInput): Promise<void> {
   await authedRequest({
     method: 'PATCH',
-    path: '/profile/console-exclusions',
-    body: consoleExclusionsInputSchema.parse(input),
+    path: '/profile/owned-consoles',
+    body: ownedConsolesInputSchema.parse(input),
     schema: voidDataSchema,
   })
 }
