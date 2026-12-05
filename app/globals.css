@@ -56,6 +56,15 @@
      billing grace period). */
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  /* Price history chart (card «Precios», decision 30): one color per offer line, in
+     the order the history serves them; the 6th line is also dashed. Aliases of the
+     semantic colors the Moki chart uses until the design system ships its own scale. */
+  --color-chart-series-1: var(--primary);
+  --color-chart-series-2: var(--destructive);
+  --color-chart-series-3: var(--progress-completed);
+  --color-chart-series-4: var(--progress-in-progress);
+  --color-chart-series-5: var(--warning);
+  --color-chart-series-6: var(--muted-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -74,6 +83,8 @@
      design system's dialog container (480px) for the achievements list. */
   --spacing-achievement-icon: 44px;
   --container-dialog: 480px;
+  /* Wide dialog of the price history chart (card «Precios», decision 30, Moki 1040px). */
+  --container-dialog-wide: 1040px;
   --dialog-max-height: 85svh;
   --opacity-disabled: 0.5;
   --language-dialog-max-height: 85svh;
@@ -175,6 +186,46 @@
     gap: var(--spacing);
   }
 }
+/* Prices sheets (card «Precios»): the detail's sheet pattern — bottom sheet below
+   tablet, centered dialog from `md`. The alert uses the limited dialog container; the
+   history chart (`data-wide`) the wide one, with a side margin. Header and footer stay
+   put while the body scrolls (short windows, 200% text). */
+.prices-sheet {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: fit-content;
+  max-width: 100%;
+  max-height: var(--dialog-max-height);
+  overflow: hidden;
+  /* shadcn centers its dialog with `translate` (not `transform`). */
+  translate: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+@variant md {
+  .prices-sheet {
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    padding-bottom: 0;
+    max-width: min(var(--container-dialog), calc(100% - var(--spacing) * 8));
+    border-radius: var(--radius-xl);
+  }
+  .prices-sheet[data-wide] {
+    max-width: min(var(--container-dialog-wide), calc(100% - var(--spacing) * 8));
+  }
+}
+@media (max-height: 30rem) {
+  .prices-sheet {
+    max-height: 100svh;
+  }
+}
 /* Dark surfaces = violet-tinted charcoal (never pure black): every neutral
    carries a subtle chroma toward the brand hue (~285), and elevation is a
    lightness ramp — background (0.19) < card/sidebar (0.23) < popover (0.25)
@@ -257,6 +308,10 @@
   --spacing-plus-card-art-height: 7.75rem;
   /* «What's included»: a benefit's minimum column; two columns once two fit. */
   --spacing-plus-benefit: 15.625rem;
+
+  /* Price history chart (card «Precios», Moki 324px): its height is capped by the
+     window so the legend stays visible without scrolling on tall screens. */
+  --spacing-price-chart: min(20.25rem, 45svh);
 
   /* Library showcase (card «Biblioteca como vitrina», Moki `Components · Biblioteca
      como vitrina · Web`). Desktop values from the `/web` components, compact values

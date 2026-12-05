@@ -12,8 +12,9 @@
 import { StarIcon, TrophyIcon } from 'lucide-react'
 
 import { AppImage } from '@/components/app-image'
+import { wishlistPriceView } from '@/features/prices'
 import type { GameLibrary } from '@/lib/domain/models'
-import { useLocale } from '@/lib/i18n/hooks/use-i18n'
+import { useDictionary, useLocale } from '@/lib/i18n/hooks/use-i18n'
 import { cn } from '@/lib/utils'
 
 import { getGameCover } from '../config/images'
@@ -73,8 +74,11 @@ export function LibraryShelfSign({
   showProgress: boolean
 }) {
   const locale = useLocale()
+  const dict = useDictionary()
   const rating = game.rating?.value
   const achievements = mode === 'library' ? game.achievedAchievementsCount : 0
+  // Lowest current price, Wishlist only (the backend sends `null` in Library mode).
+  const price = mode === 'whitelist' ? wishlistPriceView(game.price, locale, dict) : null
   const percent = showProgress ? progressFigures(game).percent : undefined
 
   return (
@@ -114,6 +118,19 @@ export function LibraryShelfSign({
               style={{ width: `${percent}%` }}
             />
           </span>
+        ) : null}
+        {price ? (
+          <p
+            data-testid={`label.library.wishlist.price.${game.slug ?? game.id}`}
+            className="flex flex-wrap items-baseline gap-x-1.5 text-xs/4 lg:text-sm/5"
+          >
+            <span className="font-bold whitespace-nowrap">{price.price}</span>
+            {price.discount ? (
+              <span className="text-progress-completed text-xs/4 font-semibold whitespace-nowrap">
+                {price.discount}
+              </span>
+            ) : null}
+          </p>
         ) : null}
       </div>
     </div>

@@ -33,6 +33,7 @@ import {
   ratingSchema,
   timeToBeatSchema,
 } from './common'
+import { gameLibraryPriceSchema } from './prices'
 
 /** Card model used by feed, search and filter lists. */
 export const gameSummarySchema = z.object({
@@ -101,6 +102,8 @@ export const gameLibrarySchema = gameSummarySchema.extend({
   companies: companiesSchema,
   // Marks that exist in the current catalogue; drives the remove confirmations.
   achievedAchievementsCount: z.number().int().min(0).optional().default(0),
+  // Lowest current price the member sees: Wishlist listing only, `null` elsewhere.
+  price: gameLibraryPriceSchema.nullable().optional().default(null),
 })
 export type GameLibrary = z.infer<typeof gameLibrarySchema>
 

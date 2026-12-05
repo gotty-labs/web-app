@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Spinner } from '@/components/ui/spinner'
 import { AppTopBar } from '@/components/app-top-bar'
 import { authPromptStore, useSession } from '@/features/auth'
+import { PriceAlertsSettings } from '@/features/prices'
 import { SettingsPlusCard } from '@/features/subscription'
 import { useReportError } from '@/hooks/use-report-error'
 import { useDictionary } from '@/lib/i18n/hooks/use-i18n'
@@ -85,6 +86,9 @@ export function SettingsView() {
           </Card>
         )}
 
+        {/* Guests get «Price alerts» under their card; members after «Password». */}
+        {isGuest && <PriceAlertsSettings />}
+
         {/* A verified email needs no action, so the whole section is hidden then. */}
         {needsEmailVerification && (
           <Card>
@@ -119,6 +123,8 @@ export function SettingsView() {
             </CardContent>
           </Card>
         )}
+
+        {!isGuest && <PriceAlertsSettings />}
 
         {verifyOpen && <VerifyEmailModal onClose={() => setVerifyOpen(false)} />}
       </main>

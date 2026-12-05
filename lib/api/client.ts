@@ -94,6 +94,12 @@ export async function apiRequest<T>(options: ApiRequestOptions<T>): Promise<T> {
     signal,
   })
 
+  // `204 No Content` (e.g. `DELETE /game/:slug/price-alert`) has no envelope: it is the
+  // void payload the API substitutes elsewhere (§1.3), validated like any other.
+  if (response.status === 204) {
+    return unwrap({ success: true, status: 204, data: { success: true } }, schema)
+  }
+
   let raw: unknown = null
   let jsonParseFailed = false
   try {

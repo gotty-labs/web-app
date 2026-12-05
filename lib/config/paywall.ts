@@ -16,6 +16,8 @@ export const paywallSourceSchema = z.enum([
   'adblock_prompt',
   'settings',
   'sidebar',
+  'price_history',
+  'price_alert',
   'direct',
 ])
 export type PaywallSource = z.infer<typeof paywallSourceSchema>
@@ -23,7 +25,7 @@ export type PaywallSource = z.infer<typeof paywallSourceSchema>
 /** Sources a web entry point can put in the URL (`direct` is only inferred). */
 export type PaywallEntrySource = Extract<
   PaywallSource,
-  'ad_label' | 'adblock_prompt' | 'settings' | 'sidebar'
+  'ad_label' | 'adblock_prompt' | 'settings' | 'sidebar' | 'price_history' | 'price_alert'
 >
 
 export function plusHref(source: PaywallEntrySource): string {

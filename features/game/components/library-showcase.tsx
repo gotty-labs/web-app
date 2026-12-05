@@ -24,6 +24,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty'
 import { Skeleton } from '@/components/ui/skeleton'
+import { wishlistPriceView } from '@/features/prices'
 import { useMyConsoles } from '@/hooks/use-my-consoles'
 import type { GameLibraryProgressState } from '@/lib/domain/enums'
 import type { CreateLibraryListInput } from '@/lib/domain/inputs'
@@ -263,7 +264,8 @@ export function LibraryShowcase({
           : game.releaseDate
             ? fillTemplate(t.detailReleasesOn, { date: formatFullDate(game.releaseDate, locale) })
             : ''
-      return [game.name, release].filter(Boolean).join(', ')
+      const price = wishlistPriceView(game.price, locale, dict)
+      return [game.name, release, price?.price, price?.discount].filter(Boolean).join(', ')
     }
     const state = gameProgressStateLabel(dict, game.progress.state)
     let consoles = ''

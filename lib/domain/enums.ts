@@ -239,3 +239,35 @@ export const subscriptionStoreSchema = z.enum([
   'test_store',
 ])
 export type SubscriptionStore = z.infer<typeof subscriptionStoreSchema>
+
+/** Price stores the web knows (`store` in the prices contract). Unknown ones still render. */
+export const priceStoreSchema = z.enum([
+  'steam',
+  'playstation_store',
+  'microsoft_store',
+  'nintendo_eshop',
+  'eneba',
+  'kinguin',
+  'instant_gaming',
+])
+export type PriceStore = z.infer<typeof priceStoreSchema>
+
+/** Prices block group: official stores first, key stores second. */
+export const priceStoreGroupSchema = z.enum(['official', 'keys'])
+export type PriceStoreGroup = z.infer<typeof priceStoreGroupSchema>
+
+/** Platform a key store's key activates on. */
+export const keyPlatformSchema = z.enum(['steam', 'playstation', 'xbox', 'nintendo'])
+export type KeyPlatform = z.infer<typeof keyPlatformSchema>
+
+export const priceAlertConditionSchema = z.enum(['any_drop', 'target'])
+export type PriceAlertCondition = z.infer<typeof priceAlertConditionSchema>
+
+export const priceAlertStatusSchema = z.enum(['active', 'fulfilled'])
+export type PriceAlertStatus = z.infer<typeof priceAlertStatusSchema>
+
+/** `PATCH /profile/notification-settings`: only the price-alert e-mail is configurable. */
+export const notificationTypeSchema = z.enum(['PRICE_ALERT'])
+export type NotificationType = z.infer<typeof notificationTypeSchema>
+export const notificationChannelSchema = z.enum(['EMAIL'])
+export type NotificationChannel = z.infer<typeof notificationChannelSchema>

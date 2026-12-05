@@ -31,6 +31,7 @@ import {
   parseIsoDate,
 } from '../utils/format'
 import { youtubeId } from '../utils/media'
+import { GamePrices } from '@/features/prices'
 
 import { DetailSection } from './detail-section'
 import { ExpandableText } from './expandable-text'
@@ -233,6 +234,8 @@ export async function GameDetail({ slug, locale }: { slug: string; locale: Local
                   />
                 </DetailSection>
               )}
+
+              <GamePrices slug={slug} gameId={game.id} gameName={game.name} />
 
               {game.platforms.length > 0 && (
                 <DetailSection title={t.platforms}>
